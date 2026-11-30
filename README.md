@@ -1,6 +1,31 @@
-# Система цеха · плагин для Claude Code
+# ceh-reels · Claude Code монтирует рилсы за вас
 
-Claude Code монтирует вертикальные рилсы (1080×1920, 60 к/с) под вашу озвучку. Вы пишете текст и записываете голос, Claude собирает ролик: слова появляются в такт речи, карточки и иконки вырастают друг из друга, камера едет без склеек.
+[![Лицензия: MIT](https://img.shields.io/badge/лицензия-MIT-blue.svg)](LICENSE)
+[![Claude Code](https://img.shields.io/badge/для-Claude_Code-d97757.svg)](https://claude.com/claude-code)
+[![Telegram](https://img.shields.io/badge/Telegram-janclaude__ai-26a5e4.svg)](https://t.me/janclaude_ai)
+
+*English: a free Claude Code plugin that turns your script and voiceover into a finished vertical reel (1080×1920, 60 fps) with word-synced captions, glass cards and chrome icons.*
+
+![Демо: слова в такт речи, стеклянные карточки, плавная камера](docs/demo.gif)
+
+Вы пишете текст и записываете голос, Claude собирает ролик: слова появляются в такт речи, карточки и иконки вырастают друг из друга, камера едет без склеек. Правите словами, система запоминает ваш вкус и дальше делает так же.
+
+## Быстрый старт
+
+В Claude Code введите по очереди:
+
+```
+/plugin marketplace add makanaliev/ceh-reels
+/plugin install ceh-reels@ceh-reels
+```
+
+Откройте пустую папку и напишите: **«настрой систему цеха»**. Потом: **«сделай новый ролик про …»**.
+
+Плагин бесплатный. Сам Claude Code нужен свой (платная подписка). Подробные требования ниже.
+
+Новости, материалы и примеры роликов: [Telegram @janclaude_ai](https://t.me/janclaude_ai).
+
+## Что внутри
 
 Это не один скилл, а система из четырёх частей:
 
