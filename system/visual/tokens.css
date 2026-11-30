@@ -1,0 +1,68 @@
+/* Система цеха · токены дизайн-системы (цвета, шрифты, тени, радиусы).
+   Две темы: светлая (полезные ролики, эталон 09 и 12) и тёмная (эталон референса 18).
+   Тема включается классом на #main: class="theme-light" или class="theme-dark".
+   Шрифты (@font-face) подключаются в <style> шаблона: путь assets/fonts/… от корня ролика.
+   Меняешь цвет здесь — он меняется во всех плашках. В ролике цвета руками не пишем. */
+
+
+:root{
+  /* кадр */
+  --W:1080px; --H:1920px;
+  --pad:64px;              /* поля слева и справа */
+
+  /* шрифты */
+  --font:'Onest',sans-serif;
+  --mono:'JBMono',monospace;
+
+  /* смысловые цвета (одинаковые в обеих темах) */
+  --key:#2B59E8;           /* главное слово, ссылка, рамка выделения */
+  --ok:#1FA463;            /* хорошо, «стало», галочка */
+  --bad:#E5484D;           /* плохо, «было», тревога */
+  --warm:#FF6A1F;          /* бренд-акцент: папка, Claude, огонь */
+  --gold:#F5B82E;          /* заметки, монеты, звёзды */
+
+  /* радиусы */
+  --r-card:36px; --r-glass:28px; --r-pill:999px; --r-chip:18px;
+
+  /* движение: стандартные длительности (секунды) для moves.js */
+  --t-in:.7; --t-out:.35; --t-pop:.5;
+}
+
+/* ===== светлая тема: кремовый → голубой, чёрный текст ===== */
+.theme-light{
+  --bg:linear-gradient(170deg,#F8F4EE 0%,#EEF1F8 55%,#E3EAF8 100%);
+  --bg-glow:radial-gradient(ellipse 90% 60% at 20% 0%,#FBF6EE 0%,transparent 60%),radial-gradient(ellipse 100% 70% at 90% 100%,#DCE6FA 0%,transparent 65%);
+  --bg-grid:none;
+  --ink:#14161C;           /* основной текст */
+  --ink-2:#6B7385;         /* подписи */
+  --ink-3:#C3C8D3;         /* ещё не сказанное слово */
+  --surface:#FFFFFF;       /* карточка */
+  --surface-2:#F1F3F8;     /* дорожка, пузырь собеседника */
+  --line:#E4E9F3;
+  --shadow:0 24px 54px rgba(40,60,110,.14);
+  --shadow-pill:0 20px 44px rgba(20,30,60,.25);
+  --pill-bg:#14161C; --pill-ink:#FFFFFF;
+  --metal:linear-gradient(180deg,#3A3F4C 0%,#9CA3B4 45%,#2B2F3A 100%);
+  --glass-bg:rgba(255,255,255,.55); --glass-line:rgba(255,255,255,.9);
+  color:var(--ink);
+}
+
+/* ===== тёмная тема: почти чёрный, сетка, стекло, хром ===== */
+.theme-dark{
+  --bg:#111214;
+  --bg-glow:radial-gradient(ellipse 80% 50% at 50% 30%,rgba(255,255,255,.05) 0%,transparent 70%);
+  --bg-grid:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/90px 90px;
+  --ink:#F4F5F7;
+  --ink-2:#8E939E;
+  --ink-3:#4A4E57;
+  --surface:#1B1C20;
+  --surface-2:#24262B;
+  --line:rgba(255,255,255,.10);
+  --shadow:0 30px 70px rgba(0,0,0,.55);
+  --shadow-pill:0 18px 40px rgba(0,0,0,.5);
+  --pill-bg:#F4F5F7; --pill-ink:#111214;
+  --metal:linear-gradient(180deg,#FFFFFF 0%,#9AA0AC 48%,#E9ECF1 52%,#7C828E 100%);
+  --glass-bg:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  --glass-line:rgba(255,255,255,.38);
+  color:var(--ink);
+}

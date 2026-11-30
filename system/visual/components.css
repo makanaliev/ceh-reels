@@ -1,0 +1,154 @@
+/* Система цеха · плашки и компоненты. Работают в обеих темах через переменные из tokens.css.
+   Описание каждой плашки и когда её брать: system/visual/ВИЗУАЛ.md */
+
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#main{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--font);color:var(--ink)}
+.h{opacity:0}                                   /* скрыт до своего появления */
+
+/* ---------- фон ---------- */
+.bg{position:absolute;inset:0;background:var(--bg-glow),var(--bg-grid),var(--bg)}
+
+/* ---------- тег рубрики сверху ---------- */
+.tag{position:absolute;left:var(--pad);top:150px;font:700 22px/1 var(--mono);letter-spacing:4px;color:var(--ink-2);text-transform:uppercase}
+
+/* ---------- заголовок-караоке: слова темнеют по мере речи ---------- */
+.hl{position:absolute;left:var(--pad);right:var(--pad);top:196px;font:800 58px/1.14 var(--font);letter-spacing:-2.2px;opacity:0}
+.hl .w{display:inline-block;color:var(--ink-3);position:relative}
+.hl .w.k{padding:0 .12em}
+/* ключевое слово: рамка выделения как в Figma (синяя, с ручками по углам) */
+.hl .w.k i{position:absolute;inset:-.04em -.02em -.02em;border:4px solid var(--key);border-radius:.2em;transform-origin:0 50%;transform:scaleX(0)}
+.theme-dark .hl .w.k i{border-width:3px;border-radius:4px;background:rgba(43,89,232,.28)}
+.theme-dark .hl .w.k i::before,.theme-dark .hl .w.k i::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--key);box-shadow:0 0 0 3px #fff}
+.theme-dark .hl .w.k i::before{left:-8px;top:-8px}
+.theme-dark .hl .w.k i::after{right:-8px;bottom:-8px}
+
+/* ---------- карточка (светлая тема) ---------- */
+.card{position:absolute;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
+.lbl{position:absolute;font:700 30px/1 var(--font);color:var(--ink-2)}
+.ttl{position:absolute;font:900 46px/1 var(--font);letter-spacing:-1.5px;color:var(--ink)}
+
+/* ---------- стеклянная карточка (тёмная тема, реф 18) ---------- */
+.glass{position:absolute;border-radius:var(--r-glass);background:var(--glass-bg);border:2px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),var(--shadow);backdrop-filter:blur(14px)}
+.glass .head{position:absolute;left:18px;right:18px;top:18px;height:84px;border-radius:18px;border:2px solid var(--glass-line);
+  display:flex;align-items:center;gap:16px;padding:0 18px}
+.glass .head img{width:56px;height:56px}
+.glass .head b{display:block;font:800 32px/1 var(--font)}
+.glass .head small{display:block;margin-top:6px;font:500 18px/1 var(--font);color:var(--ink-2)}
+.glass ul{position:absolute;left:28px;right:18px;top:126px;margin:0;padding:0;list-style:none}
+.glass li{display:flex;align-items:center;gap:18px;height:56px;font:500 27px/1 var(--font);color:var(--ink-2)}
+.glass li::before{content:"";width:26px;height:32px;border-radius:3px 9px 3px 3px;background:#fff;flex:none}
+
+/* ---------- шаг пайплайна (тёмная тема) ---------- */
+.step{position:absolute;display:flex;align-items:center;gap:22px;height:120px;padding:0 34px 0 22px;border-radius:24px;
+  background:var(--surface);border:2px solid var(--glass-line);box-shadow:var(--shadow)}
+.step img,.step .ic{width:76px;height:76px;border-radius:18px;flex:none}
+.step b{display:block;font:800 36px/1 var(--font);color:var(--ink)}
+.step small{display:block;margin-top:8px;font:500 22px/1 var(--font);color:var(--ink-2)}
+.link{position:absolute;overflow:visible}       /* svg-пунктир между шагами */
+.link path{fill:none;stroke:var(--ink-2);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+
+/* ---------- металлическая цифра ---------- */
+.mn{position:absolute;font:900 170px/1 var(--font);letter-spacing:-7px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.unit{position:absolute;font:800 46px/1 var(--font);color:var(--ink-2)}
+
+/* ---------- плашка-таблетка ---------- */
+.pill{position:absolute;display:flex;align-items:center;gap:14px;padding:20px 30px;border-radius:var(--r-pill);background:var(--pill-bg);color:var(--pill-ink);
+  font:700 34px/1 var(--font);white-space:nowrap;box-shadow:var(--shadow-pill)}
+.pill img{width:50px;height:50px}
+.pill.red{background:var(--bad);color:#fff}.pill.green{background:var(--ok);color:#fff}.pill.blue{background:var(--key);color:#fff}
+.pill.sm{font-size:28px;padding:12px 20px;gap:10px}.pill.sm img{width:36px;height:36px}
+
+/* ---------- чип-значок (например «скилл» с логотипом) ---------- */
+.chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:var(--r-chip);
+  background:var(--surface-2);border:2px solid var(--line);font:700 26px/1 var(--font);color:var(--ink)}
+.chip img{width:30px;height:30px}
+
+/* ---------- 3D-эмодзи и реальные фото ---------- */
+.em{position:absolute;filter:drop-shadow(0 16px 20px rgba(40,60,110,.22))}
+.theme-dark .em{filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+.fl{transform:scaleX(-1)}
+.cap2{position:absolute;font:800 30px/1 var(--font);color:var(--ink);text-align:center;white-space:nowrap}
+
+/* ---------- полоса-прогресс ---------- */
+.bar{position:absolute;height:30px;border-radius:15px;background:var(--surface-2);overflow:hidden}
+.bar b{position:absolute;inset:0;border-radius:15px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--key),#1F9BEA)}
+
+/* ---------- рамка-подсветка на реальном скрине ---------- */
+.hlbox{position:absolute;border:6px solid #3DE38B;border-radius:20px;opacity:0;z-index:4}
+
+/* ---------- пузыри переписки ---------- */
+.bub{position:absolute;padding:22px 30px;border-radius:30px;font:700 38px/1.2 var(--font);max-width:560px}
+.bub.me{background:var(--key);color:#fff;border-bottom-right-radius:8px}
+.bub.them{background:var(--surface-2);color:var(--ink);border-bottom-left-radius:8px;font-size:34px}
+
+/* ---------- субтитры внизу (только если НЕТ заголовка-караоке) ---------- */
+.subs{position:absolute;left:var(--pad);right:var(--pad);top:1540px;text-align:center;font:800 52px/1.15 var(--font);letter-spacing:-1.5px}
+.subs .w{display:inline-block;color:var(--ink-3)}
+
+/* =====================================================================
+   v2 «живая система»: подпись по центру, стекло с бликом, окно, плитки,
+   логотипы, галочки. Включается классом cap-say на #main для подписи.
+   ===================================================================== */
+
+/* ---------- подпись по центру: слова проявляются из размытия ---------- */
+.cap-say .hl{top:var(--say-top,400px);left:90px;right:90px;text-align:center;font:600 50px/1.28 var(--font);letter-spacing:-1.2px}
+.cap-say .hl .w{color:var(--ink);opacity:0}
+.cap-say .hl .w.k{font-weight:800;opacity:1}
+.cap-say .hl .w.k i{inset:-.02em -.06em 0}
+
+/* ---------- стекло v2: рамка-градиент (блик сверху), прозрачная заливка ---------- */
+.glass2{position:absolute;border-radius:34px;background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 45%,rgba(255,255,255,.03));
+  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 40px rgba(255,255,255,.025)}
+.glass2::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;
+  background:linear-gradient(172deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 18%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.28) 85%,rgba(255,255,255,.55) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass2 .hd{position:absolute;left:20px;right:20px;top:20px;height:96px;border-radius:22px;display:flex;align-items:center;gap:18px;padding:0 20px}
+.glass2 .hd::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;
+  background:linear-gradient(172deg,rgba(255,255,255,.8),rgba(255,255,255,.2) 50%,rgba(255,255,255,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass2 .hd img{width:68px;height:68px;flex:none}
+.glass2 .hd b{display:block;font:700 36px/1 var(--font);color:#fff;letter-spacing:-.5px}
+.glass2 .hd small{display:block;margin-top:8px;font:500 20px/1 var(--font);color:var(--ink-2)}
+.glass2 ul{position:absolute;left:34px;right:20px;top:140px;margin:0;padding:0;list-style:none}
+.glass2 li{display:flex;align-items:center;gap:20px;height:60px;font:500 30px/1 var(--font)}
+/* лист бумаги с загнутым уголком */
+.glass2 li::before,.doc{content:"";width:28px;height:36px;flex:none;background:linear-gradient(160deg,#fff,#E9EBF0);
+  clip-path:polygon(0 0,66% 0,100% 28%,100% 100%,0 100%);border-radius:3px}
+.glass2 li.ok::before{content:"✓";clip-path:none;width:36px;height:36px;border-radius:50%;background:var(--ok);color:#fff;font:800 22px/36px var(--font);text-align:center}
+.glass2 li.no::before{content:"✕";clip-path:none;width:36px;height:36px;border-radius:50%;background:var(--bad);color:#fff;font:800 20px/36px var(--font);text-align:center}
+.glass2 li.warn::before{content:"!";clip-path:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#111;font:900 22px/36px var(--font);text-align:center}
+
+/* ---------- текст, который «заливается» светом слева направо ---------- */
+.wipe{background:linear-gradient(90deg,#fff 0 50%,var(--ink-3) 50% 100%);background-size:200% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- окно (светлое, как Finder) ---------- */
+.win{position:absolute;border-radius:30px;background:#fff;box-shadow:0 50px 120px rgba(0,0,0,.45);overflow:hidden}
+.win .wt{position:absolute;left:150px;top:46px;font:700 40px/1 var(--font);color:#111;letter-spacing:-1px}
+.win .ws{position:absolute;left:150px;top:96px;font:500 22px/1 var(--font);color:#8A8F99}
+.win .wx{position:absolute;right:30px;top:30px;width:34px;height:34px;border-radius:50%;background:#E6E7EA;color:#8A8F99;font:700 20px/34px var(--font);text-align:center}
+.win .wb{position:absolute;left:30px;right:30px;top:160px;bottom:30px;border-radius:20px;background:#F4F5F7}
+.tile{position:absolute;width:150px;text-align:center}
+.tile .doc{display:block;margin:0 auto;width:84px;height:104px;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+.tile span{display:block;margin-top:12px;font:600 22px/1 var(--font);color:#6B7080}
+
+/* ---------- плитка-логотип (шаг конвейера) ---------- */
+.lg{width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px rgba(0,0,0,.4)}
+.lg img{width:50px;height:50px}
+.lg.notes{background:linear-gradient(180deg,#FFD84D 0 30%,#FBFBF8 30% 100%)}
+.lg.notes::after{content:"";width:60%;height:3px;margin-top:22px;background:repeating-linear-gradient(180deg,#D9D9D4 0 3px,transparent 3px 14px);height:30px}
+.lg.el{background:#0B0B0C;border:1.5px solid rgba(255,255,255,.18)}
+.lg.oa{background:#0B0B0C;border:1.5px solid rgba(255,255,255,.18)}
+.lg.cl{background:#D97757}
+.step2{position:absolute;display:flex;align-items:center;gap:26px;height:140px;padding:0 40px 0 28px;border-radius:30px}
+.step2 b{display:block;font:700 40px/1 var(--font);color:#fff;letter-spacing:-.6px}
+.step2 small{display:block;margin-top:10px;font:500 25px/1 var(--font)}
+/* подпись вдоль дуги «2 шаг» */
+.arc text{font:500 24px var(--font);fill:var(--ink-2);letter-spacing:2px}
+.arc path.d{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3.5;stroke-dasharray:.1 13;stroke-linecap:round}
+
+/* ---------- мир (камера): обёртка всех объектов сцены ---------- */
+.world{position:absolute;inset:0;transform-origin:50% 45%}

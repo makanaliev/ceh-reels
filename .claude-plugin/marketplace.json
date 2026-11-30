@@ -1,0 +1,11 @@
+{
+  "name": "ceh-reels",
+  "owner": { "name": "makanaliev" },
+  "plugins": [
+    {
+      "name": "ceh-reels",
+      "source": "./",
+      "description": "Система цеха: Claude Code монтирует вертикальные рилсы под озвучку."
+    }
+  ]
+}
