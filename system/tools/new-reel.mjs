@@ -63,6 +63,8 @@ if (!existsSync(join(ROOT, 'память'))) initMemory();
 
 cpSync(join(SYS, 'template'), dst, { recursive: true });
 for (const f of ['template.tpl', 'build.py']) cpSync(join(STY, style, f), join(dst, f));
+// у стиля могут быть свои файлы (звуки): styles/<имя>/assets -> assets ролика
+if (existsSync(join(STY, style, 'assets'))) cpSync(join(STY, style, 'assets'), join(dst, 'assets'), { recursive: true });
 copyVisual();
 mkdirSync(join(dst, 'voice'), { recursive: true });
 mkdirSync(join(dst, 'renders'), { recursive: true });
