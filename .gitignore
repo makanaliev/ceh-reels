@@ -1,3 +1,6 @@
 node_modules/
 __pycache__/
 .DS_Store
+
+# личные шрифты пользователя: лицензия не позволяет выкладывать
+system/template/assets/fonts-local/

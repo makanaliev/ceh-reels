@@ -2,7 +2,7 @@
 Ролик = несколько сцен-«страниц». У каждой сцены шапка (надзаголовок, заголовок, таблетка) и тело из template.tpl.
 Меняешь только блок НАСТРОЙКИ. Запуск из папки ролика:  python build.py
 """
-import json, re, sys
+import json, re, sys, wave
 
 # ===================== НАСТРОЙКИ =====================
 TITLE = "Название ролика"
@@ -16,9 +16,9 @@ SCENES = [
 ]
 # Исправления распознанных слов для субтитров: {"как распозналось": "как показать"}
 FIX = {}
-# Звуки: (файл из assets/sfx без .wav, время, громкость). Время через C["имя"]; S — начала сцен.
+# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"]; S — начала сцен.
 def SFX(C, S):
-    return [("swish", .05, .25)] + [("whoosh", s - .2, .22) for s in S[1:-1]]
+    return [("soft/swipe", .05, .45)] + [("soft/whoosh", s - .2, .45) for s in S[1:-1]]
 CAP_CHARS = 24                              # субтитры: не больше знаков в строке
 CAP_WORDS = 4                               # и не больше слов
 TAIL = 2.6                                  # секунд после последнего слова
@@ -95,11 +95,17 @@ lanes = {6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0}
 AUD = []
 for n, (name, t, vol) in enumerate(sorted(SFX(C, S), key=lambda x: x[1]), 1):
     t = max(0.0, round(t, 3))
+    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx/{name}.wav"
+    try:
+        with wave.open(path) as wf:
+            dur = round(wf.getnframes() / wf.getframerate(), 3)
+    except (FileNotFoundError, wave.Error):
+        print("нет звука:", path); continue
     lane = next((k for k, free in lanes.items() if free <= t), None)
     if lane is None:
         print("звук пропущен (нет свободной дорожки):", name, t); continue
-    lanes[lane] = t + L.get(name, 1.0) + .01
-    AUD.append(f'<audio id="fx{n}" class="clip" src="assets/sfx/{name}.wav" data-start="{t:.3f}" data-duration="{L.get(name, 1.0)}" data-track-index="{lane}" data-volume="{vol}"></audio>')
+    lanes[lane] = t + dur + .01
+    AUD.append(f'<audio id="fx{n}" class="clip" src="{path}" data-start="{t:.3f}" data-duration="{dur}" data-track-index="{lane}" data-volume="{vol}"></audio>')
 
 for k, v in {"__TITLE__": TITLE, "__SCENES__": "\n".join(SC), "__CAPS__": "\n".join(CAPS), "__AUDIO__": "\n".join(AUD),
              "__END__": f"{END}", "__CUES__": json.dumps(C), "__S__": json.dumps(S), "__VDUR__": f"{VEND + .4:.2f}"}.items():

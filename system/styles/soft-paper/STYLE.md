@@ -47,7 +47,7 @@
 Плюс все общие приёмы `M.*` из `moves.js` (`rise`, `pop`, `count`, `list`, `bump`, `shake`, `type`…).
 
 ## Звуки
-`whoosh` на каждый шов, `pop`/`click` на пункты и наклейки, `impact` на главную цифру, `ding` на вывод, `chord` в конце.
+Мягкий набор `soft/…` (список в `visual/ВИЗУАЛ.md`): `soft/whoosh` на каждый шов, `soft/pop`/`soft/click` на пункты и наклейки, `soft/thud` или `soft/boom` на главную цифру, `soft/confirm` на вывод, `soft/shimmer` в конце.
 
 ## Нельзя
 - Больше одной карточки в сцене и больше одной мысли.

@@ -97,7 +97,7 @@ system/
 
 ## Лицензии
 
-Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest и JetBrains Mono — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest, Montserrat, Unbounded, Oswald, JetBrains Mono, Great Vibes, Marck Script, Bad Script, Caveat, Lobster — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Звуки — Kenney (CC0) и свои синтезированные. Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
 ## English

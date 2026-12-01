@@ -3,7 +3,7 @@
 <script src="assets/gsap.min.js"></script>
 <style>
 /* Motion Styles · стиль Red Grid: красная сетка, белые сцены, огромные цифры, слова капсом. Всё по центру кадра. */
-@font-face{font-family:'Bahn','Bahnschrift','Arial Narrow',sans-serif;src:url('assets/fonts/Bahnschrift.ttf') format('truetype');font-weight:300 700;font-stretch:75% 100%}
+@font-face{font-family:'Montserrat';src:url('assets/fonts/Montserrat.ttf') format('truetype');font-weight:100 900}
 @font-face{font-family:'Onest';src:url('assets/fonts/Onest.ttf') format('truetype');font-weight:100 900}
 :root{--red:#b3020c;--red-hi:#cf0a14;--red-lo:#5e0005;--wine:#6e0a10;--tile:#19191b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +20,7 @@ body{background:#000}
 .bgW .dots{background-image:radial-gradient(circle,rgba(90,0,0,.28) 0 3px,transparent 4px)}
 #world{position:absolute;inset:0;transform-origin:50% 45%}
 /* огромная тёмная цифра за текстом */
-.dig{position:absolute;left:0;right:0;text-align:center;font-family:'Bahn','Bahnschrift','Arial Narrow',sans-serif;font-variation-settings:'wdth' 75,'wght' 700;
+.dig{position:absolute;left:0;right:0;text-align:center;font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;
   font-size:820px;line-height:820px;height:820px;color:#4a0006;opacity:0;text-shadow:0 30px 80px rgba(0,0,0,.25);z-index:1}
 .dig.w{color:#d9cfcf;text-shadow:none}
 .dig.sm{font-size:700px;line-height:700px;height:700px}
@@ -28,7 +28,7 @@ body{background:#000}
 .onw{color:var(--wine)!important;text-shadow:none!important}
 /* слова капсом: кусок меняется на кусок */
 .cap{position:absolute;left:50px;right:50px;height:420px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .2em;
-  font-family:'Bahn','Bahnschrift','Arial Narrow',sans-serif;font-variation-settings:'wdth' 75,'wght' 700;font-size:150px;line-height:.9;color:#fff;text-align:center;
+  font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;font-size:150px;line-height:.9;color:#fff;text-align:center;
   text-shadow:0 8px 30px rgba(60,0,0,.35);visibility:hidden;z-index:6}
 .cap .w{display:none;opacity:0}
 .z-mid{top:450px}
@@ -75,11 +75,11 @@ body{background:#000}
 .sty.paper{background:linear-gradient(160deg,#fffdf8,#e9e1d1);color:#6e0a10}
 .sty.redc{background:linear-gradient(160deg,#e3121b,#8f0009);color:#fff;box-shadow:0 26px 60px rgba(25,0,0,.5),inset 0 0 0 4px rgba(255,255,255,.9)}
 .bub{display:inline-flex;align-items:center;gap:16px;padding:18px 30px;border-radius:34px;font-size:46px;font-weight:600;letter-spacing:-.02em}
-.bub.me{background:#d3101a;margin-left:auto;font-family:'Bahn','Bahnschrift','Arial Narrow',sans-serif;font-variation-settings:'wdth' 75,'wght' 700;font-size:60px;text-transform:uppercase;opacity:0}
+.bub.me{background:#d3101a;margin-left:auto;font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;font-size:60px;text-transform:uppercase;opacity:0}
 .bub.they{background:#2c2c30;opacity:0}
 .bub img{width:46px;height:46px}
 .bub .L{display:inline-block;opacity:0}.bub .sp{display:inline-block;width:.24em}
-.ceh{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:'Bahn','Bahnschrift','Arial Narrow',sans-serif;font-variation-settings:'wdth' 75,'wght' 700;font-size:260px;line-height:470px;
+.ceh{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;font-size:260px;line-height:470px;
   color:#fff;opacity:0;z-index:5;text-shadow:0 18px 0 #4a0006,0 30px 70px rgba(0,0,0,.35)}
 </style></head><body>
 <div id="main" data-composition-id="main" data-start="0" data-duration="__END__" data-width="1080" data-height="1920">

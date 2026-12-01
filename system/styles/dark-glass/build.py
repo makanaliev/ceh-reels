@@ -1,7 +1,7 @@
 """Motion Styles · стиль Dark Glass · сборка ролика: vraw.json (слова озвучки с таймингами) + template.tpl -> index.html.
 Меняешь только блок НАСТРОЙКИ. Запуск из папки ролика:  python build.py
 """
-import json, re, sys
+import json, re, sys, wave
 
 # ===================== НАСТРОЙКИ =====================
 TITLE = "Название ролика"
@@ -13,9 +13,9 @@ KEYS = [("k1", "первое"), ("k2", "второе")]
 KEYW = re.compile(r"^(100|главное)$", re.I)
 # Исправления распознанных слов для подписи: {"как распозналось": "как показать"}
 FIX = {}
-# Звуки: (файл из assets/sfx без .wav, время, громкость). Время через C["имя"].
+# Звуки: ("soft/имя" — мягкий набор assets/sfx_soft, или имя из assets/sfx; без .wav, время, громкость). Время через C["имя"].
 def SFX(C):
-    return [("swish", .05, .25), ("ding", C.get("k1", 1) + .3, .3)]
+    return [("soft/swipe", .05, .45), ("soft/confirm", C.get("k1", 1) + .3, .45)]
 GROUP_MIN = 4                              # подпись: делить на запятой, если в куске уже столько слов
 TAIL = 2.8                                  # секунд после последнего слова
 # =====================================================
@@ -82,11 +82,17 @@ lanes = {6: 0.0, 7: 0.0, 8: 0.0, 9: 0.0}
 AUD = []
 for n, (name, t, vol) in enumerate(sorted(SFX(C), key=lambda x: x[1]), 1):
     t = max(0.0, round(t, 3))
+    path = f"assets/sfx_soft/{name[5:]}.wav" if name.startswith("soft/") else f"assets/sfx/{name}.wav"
+    try:
+        with wave.open(path) as wf:
+            dur = round(wf.getnframes() / wf.getframerate(), 3)
+    except (FileNotFoundError, wave.Error):
+        print("нет звука:", path); continue
     lane = next((k for k, free in lanes.items() if free <= t), None)
     if lane is None:
         print("звук пропущен (нет свободной дорожки):", name, t); continue
-    lanes[lane] = t + L.get(name, 1.0) + .01
-    AUD.append(f'<audio id="fx{n}" class="clip" src="assets/sfx/{name}.wav" data-start="{t:.3f}" data-duration="{L.get(name, 1.0)}" data-track-index="{lane}" data-volume="{vol}"></audio>')
+    lanes[lane] = t + dur + .01
+    AUD.append(f'<audio id="fx{n}" class="clip" src="{path}" data-start="{t:.3f}" data-duration="{dur}" data-track-index="{lane}" data-volume="{vol}"></audio>')
 
 html = open("template.tpl", encoding="utf-8").read()
 for k, v in {"__TITLE__": TITLE, "__TAG__": TAG, "__THEME__": THEME, "__HL__": "\n".join(HL), "__AUDIO__": "\n".join(AUD),

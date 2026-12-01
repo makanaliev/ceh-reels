@@ -2,7 +2,7 @@
 Подписи не караоке: куски КАПСОМ по центру, кусок меняется на кусок, слова внутри появляются в такт речи.
 Меняешь только блок НАСТРОЙКИ. Запуск из папки ролика:  python build.py
 """
-import json, os, re, shutil, sys, wave
+import json, re, sys, wave
 
 # ===================== НАСТРОЙКИ =====================
 TITLE = "Название ролика"
@@ -19,6 +19,7 @@ CHUNK_WORDS = 3
 FIX = {"клод": "Claude", "Клод": "Claude"}   # как распозналось -> как показать
 # Подписи из букв: (id блока в template.tpl, текст, ключ, задержка от ключа)
 LABELS = [("lb1", "Текст → голос → ролик", "p1", .4)]
+SIZE = {"mid": 140, "white": 140, "low": 104, "top": 112, "end": 104}   # размер подписей по зонам, px
 LSTEP = .045                                  # шаг между буквами, с
 TAIL = 2.8                                    # секунд после последнего слова
 # Звуки (v3 ролика 18: «перебор звуков, неприятно» -> 6–10 мягких акцентов, без щелчков на буквах и плитках).
@@ -33,13 +34,6 @@ def SFX(C):
     T("logo", C["cta"] - .17, .3)             # большое слово в конце
     return s
 # =====================================================
-
-if not os.path.exists("assets/fonts/Bahnschrift.ttf"):   # шрифт Windows: берём с компьютера, в плагин не кладём
-    win = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", "bahnschrift.ttf")
-    if os.path.exists(win):
-        os.makedirs("assets/fonts", exist_ok=True); shutil.copy(win, "assets/fonts/Bahnschrift.ttf")
-    else:
-        print("Нет Bahnschrift (только в Windows): заголовки будут узким системным шрифтом")
 
 RAW = json.load(open("vraw.json", encoding="utf-8"))["words"]
 toks = []
@@ -98,7 +92,9 @@ for ci, (n, zone, show) in enumerate(CHUNKS):
     if not zone:
         zone = "white" if any(x <= a < y for x, y in WH) else [z for t0, z in ZT if t0 <= a][-1]
     spans = " ".join(f'<span class="w" data-t="{tt:.3f}">{clean(w)}</span>' for w, tt in zip(words, times))
-    CAPS.append(f'<div class="cap z-{zone}" id="c{ci}" data-a="{a:.3f}">{spans}</div>')
+    # Montserrat 900 капсом: буква ~0,8 размера. Длинное слово уменьшаем, чтобы влезло в 980px
+    size = min(SIZE[zone], int(980 / (max(len(clean(w)) for w in words) * .8)))
+    CAPS.append(f'<div class="cap z-{zone}" id="c{ci}" data-a="{a:.3f}" style="font-size:{size}px">{spans}</div>')
 for k in range(len(CAPS)):                    # конец куска = начало следующего
     nxt = re.search(r'data-a="([\d.]+)"', CAPS[k + 1]).group(1) if k + 1 < len(CAPS) else f"{END}"
     CAPS[k] = CAPS[k].replace('class="cap', f'data-b="{nxt}" class="cap', 1)

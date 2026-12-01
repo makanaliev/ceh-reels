@@ -1,0 +1,20 @@
+/* Motion Styles · все шрифты плагина (свободная лицензия OFL). Подключение: <link rel="stylesheet" href="assets/system/fonts.css">
+   Строгие: Onest, Montserrat (+ курсив), Unbounded (широкий), Oswald (узкий). Моно: JetBrains Mono.
+   Изогнутые: Great Vibes (каллиграфия), Marck Script (пропись), Bad Script (рукописный), Caveat (от руки), Lobster (жирный). */
+@font-face{font-family:'Onest';src:url('../fonts/Onest.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat.ttf') format('truetype');font-weight:100 900}
+@font-face{font-family:'Montserrat';src:url('../fonts/Montserrat-Italic.ttf') format('truetype');font-weight:100 900;font-style:italic}
+@font-face{font-family:'Unbounded';src:url('../fonts/Unbounded.ttf') format('truetype');font-weight:200 900}
+@font-face{font-family:'Oswald';src:url('../fonts/Oswald.ttf') format('truetype');font-weight:200 700}
+@font-face{font-family:'JBMono';src:url('../fonts/JetBrainsMono.ttf') format('truetype');font-weight:100 800}
+@font-face{font-family:'Great Vibes';src:url('../fonts/GreatVibes.ttf') format('truetype')}
+@font-face{font-family:'Marck Script';src:url('../fonts/MarckScript.ttf') format('truetype')}
+@font-face{font-family:'Bad Script';src:url('../fonts/BadScript.ttf') format('truetype')}
+@font-face{font-family:'Caveat';src:url('../fonts/Caveat.ttf') format('truetype');font-weight:400 700}
+@font-face{font-family:'Lobster';src:url('../fonts/Lobster.ttf') format('truetype')}
+.f-strict{font-family:'Montserrat'}.f-wide{font-family:'Unbounded'}.f-narrow{font-family:'Oswald'}
+.f-callig{font-family:'Great Vibes'}.f-script{font-family:'Marck Script'}.f-hand{font-family:'Caveat'}.f-bold-script{font-family:'Lobster'}
+/* Личные шрифты (только на этом компьютере, в GitHub не попадают): assets/fonts-local. Если файла нет, браузер возьмёт запасной шрифт. */
+@font-face{font-family:'Anastasia Script';src:url('../fonts-local/AnastasiaScript.ttf') format('truetype')}
+@font-face{font-family:'Soyuz Grotesk';src:url('../fonts-local/SoyuzGroteskBold.ttf') format('truetype');font-weight:700}
+.f-anastasia{font-family:'Anastasia Script','Great Vibes'}.f-soyuz{font-family:'Soyuz Grotesk','Montserrat';font-weight:700}

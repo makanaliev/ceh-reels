@@ -6,10 +6,19 @@
 | HyperFrames (HeyGen) | used as the renderer, not bundled | Apache-2.0, see `licenses/HYPERFRAMES-LICENSE` |
 | GSAP | `system/template/assets/gsap.min.js` | GSAP Standard "no charge" license, https://gsap.com/standard-license |
 | Onest font | `system/template/assets/fonts/Onest.ttf` | SIL Open Font License 1.1 |
+| Montserrat font | `system/template/assets/fonts/Montserrat*.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Unbounded font | `system/template/assets/fonts/Unbounded.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Oswald font | `system/template/assets/fonts/Oswald.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Great Vibes font | `system/template/assets/fonts/GreatVibes.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Marck Script font | `system/template/assets/fonts/MarckScript.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Bad Script font | `system/template/assets/fonts/BadScript.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Caveat font | `system/template/assets/fonts/Caveat.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
+| Lobster font | `system/template/assets/fonts/Lobster.ttf` | SIL Open Font License 1.1 (`licenses/FONTS-OFL.txt`) |
 | JetBrains Mono font | `system/template/assets/fonts/JetBrainsMono.ttf` | SIL Open Font License 1.1 |
 | Microsoft Fluent Emoji (3D) | `system/template/assets/emoji/` | MIT, https://github.com/microsoft/fluentui-emoji |
 | Simple Icons | `system/template/assets/logos/` | CC0 1.0. Brand logos are trademarks of their owners; use them only to refer to those products |
 | Chrome 3D icons | `system/template/assets/chrome/` | rendered locally with three.js (MIT); free to use |
 | Sound effects | `system/template/assets/sfx/` | synthesized by `system/tools/sfx/*.py`; no third-party recordings |
+| Kenney sound packs (Interface Sounds, UI Audio, Impact Sounds, Sci-fi Sounds, Digital Audio) | `system/template/assets/sfx_soft/` | CC0 1.0 (`licenses/KENNEY-CC0.txt`) |
 
 No rights to third-party trademarks are granted.
