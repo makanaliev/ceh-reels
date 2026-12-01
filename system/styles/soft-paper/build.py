@@ -1,4 +1,4 @@
-"""Система цеха · стиль Soft Paper · сборка: vraw.json (слова озвучки) + template.tpl -> index.html.
+"""Motion Styles · стиль Soft Paper · сборка: vraw.json (слова озвучки) + template.tpl -> index.html.
 Ролик = несколько сцен-«страниц». У каждой сцены шапка (надзаголовок, заголовок, таблетка) и тело из template.tpl.
 Меняешь только блок НАСТРОЙКИ. Запуск из папки ролика:  python build.py
 """

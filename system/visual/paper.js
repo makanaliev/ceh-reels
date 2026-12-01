@@ -1,8 +1,8 @@
-/* Система цеха · приёмы стиля Soft Paper. Подключать после moves.js:
-     const M = cehMoves(tl, END); const P = cehPaper(tl, S);
+/* Motion Styles · приёмы стиля Soft Paper. Подключать после moves.js:
+     const M = moMoves(tl, END); const P = moPaper(tl, S);
    S — начала сцен (массив из build.py, последний элемент = END).
    Шапка сцены k: #e{k} надзаголовок, #h{k} .l1 .w слова заголовка, #p{k} таблетка. Обёртка сцены: #w{k}. */
-function cehPaper(tl, S) {
+function moPaper(tl, S) {
   const IR = { immediateRender: false };
   const P = {
     /* таблетка раскрывается слева направо, текст въезжает из размытия */
@@ -38,3 +38,6 @@ function cehPaper(tl, S) {
   };
   return P;
 }
+
+// старые имена (ролики версии 1.x)
+var cehPaper = moPaper;

@@ -1,9 +1,9 @@
 {
-  "name": "ceh-reels",
-  "version": "1.1.0",
-  "description": "Система цеха: Claude Code монтирует вертикальные рилсы под озвучку. Визуал (плашки, приёмы движения), скиллы, автопроверка после каждой правки и память правил.",
+  "name": "motion-styles",
+  "version": "2.0.0",
+  "description": "Motion Styles: библиотека стилей моушн-графики для Claude Code. Claude анимирует вертикальный ролик под озвучку, слово в слово, в выбранном стиле (Dark Glass, Soft Paper). Сам ставит всё нужное, проверяет каждую правку и помнит ваш вкус.",
   "author": { "name": "makanaliev" },
-  "repository": "https://github.com/makanaliev/ceh-reels",
+  "repository": "https://github.com/makanaliev/motion-styles",
   "license": "MIT",
-  "keywords": ["video", "reels", "hyperframes", "motion", "монтаж", "рилсы"]
+  "keywords": ["motion", "motion-graphics", "video", "styles", "hyperframes", "reels", "моушн", "стили"]
 }

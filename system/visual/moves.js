@@ -1,9 +1,9 @@
-/* Система цеха · приёмы движения. Подключение в шаблоне:
+/* Motion Styles · приёмы движения. Подключение в шаблоне:
      в <head> после gsap.min.js подключить assets/system/moves.js (тегом script с src),
-     const tl = gsap.timeline({ paused: true }); const M = cehMoves(tl, END);
+     const tl = gsap.timeline({ paused: true }); const M = moMoves(tl, END);
    Все функции детерминированные (без Math.random и времени), только transform / opacity / filter.
    Описание и правила: system/visual/ВИЗУАЛ.md */
-function cehMoves(tl, END) {
+function moMoves(tl, END) {
   const IR = { immediateRender: false };
   const M = {
     /* появление снизу из размытия: карточки, блоки */
@@ -92,3 +92,6 @@ function cehMoves(tl, END) {
   };
   return M;
 }
+
+// старые имена (ролики версии 1.x)
+var cehMoves = moMoves;

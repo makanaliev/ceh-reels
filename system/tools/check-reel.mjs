@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Система цеха · линтер ролика. Работает двумя способами:
+// Motion Styles · линтер ролика. Работает двумя способами:
 //  1) хук Claude Code после каждой правки (Edit/Write): читает JSON из stdin, проверяет только
 //     template.tpl / index.html / build.py внутри video-projects/<ролик>/;
 //  2) вручную:  node <плагин>/system/tools/check-reel.mjs video-projects/01-tema
 // Ошибки и предупреждения уходят в stderr с кодом 2: Claude их видит и обязан исправить.
-// Правила взяты из памяти цеха. Хочешь новую автоматическую проверку — добавь её сюда.
+// Правила взяты из памяти системы. Хочешь новую автоматическую проверку — добавь её сюда.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 
@@ -42,7 +42,7 @@ function checkHtml(file, proj) {
   if (!/data-composition-id\s*=\s*["']main["']/.test(s)) warns.push(`${name}: нет корневого div с data-composition-id="main"`);
   // 7. стиль: отвергнутые приёмы
   each(/preserve-3d/g, (m, l) => warns.push(`${name}:${l} preserve-3d — «фальшивые CSS-3D стопки» пользователь отверг; нужен настоящий 3D или плоская подача`));
-  each(/font-family\s*:\s*['"]?(Arial|Helvetica|Times|Roboto|Inter)\b/gi, (m, l) => warns.push(`${name}:${l} шрифт ${m[1]} — в цехе Onest / JBMono`));
+  each(/font-family\s*:\s*['"]?(Arial|Helvetica|Times|Roboto|Inter)\b/gi, (m, l) => warns.push(`${name}:${l} шрифт ${m[1]} — в Motion Styles Onest / JBMono`));
   // 8. сетка: низ кадра закрывает интерфейс Instagram
   each(/top\s*:\s*(\d{3,4})px/g, (m, l) => { const y = +m[1]; if (y > 1700 && y <= 1920) warns.push(`${name}:${l} top:${y}px — ниже 1700 закрывает интерфейс Instagram`); });
   // 9. без шаблонных заглушек в готовом index.html
@@ -90,8 +90,8 @@ if (arg) {
   files = [fp];
 }
 run(files);
-if (!errs.length && !warns.length) { if (arg) console.log('Проверка цеха: чисто ✓'); process.exit(0); }
-const out = ['Проверка цеха (check-reel.mjs):',
+if (!errs.length && !warns.length) { if (arg) console.log('Проверка Motion Styles: чисто ✓'); process.exit(0); }
+const out = ['Проверка Motion Styles (check-reel.mjs):',
   ...errs.map(e => '  ✗ ' + e), ...warns.map(w => '  ! ' + w)].join('\n');
 if (arg) { console.log(out); process.exit(errs.length ? 1 : 0); }
 // хук: ошибки блокируют (код 2, Claude обязан исправить), предупреждения просто подсказываются

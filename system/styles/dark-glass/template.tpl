@@ -17,7 +17,7 @@
   __HL__
 
   <!-- СЦЕНЫ внутри камеры .world. Подпись словами по центру сверху (y≈388), герой в зоне 560 … 1450.
-       Каждый новый герой вырастает из предыдущего (см. скилл ceh-montazh). -->
+       Каждый новый герой вырастает из предыдущего (см. скилл mo-dark-glass). -->
   <div class="world" id="world">
     <!-- A · хук -->
     <div class="glass2 h" id="cA" style="left:150px;right:150px;top:700px;height:420px">
@@ -32,7 +32,7 @@ __AUDIO__
 <script>
 const C = __CUES__, END = C.END;
 const tl = gsap.timeline({ paused: true });
-const M = cehMoves(tl, END);
+const M = moMoves(tl, END);
 
 M.say();
 tl.fromTo('#tag', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out', immediateRender: false }, .05);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Система цеха · новый ролик из шаблона.
+// Motion Styles · новый ролик из шаблона.
 // Запускать из своей рабочей папки (там появятся video-projects/ и память/):
 //   node <плагин>/system/tools/new-reel.mjs --init                 первый раз: создать память/ с правилами
 //   node <плагин>/system/tools/new-reel.mjs --styles                список стилей

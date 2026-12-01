@@ -1,15 +1,15 @@
 ---
-name: ceh-reel
-description: Make a vertical reel (1080×1920, 60 fps) through «Система цеха»: topic → style → script → voice → Whisper word timings → HyperFrames scenes built only from the system's tokens, plates and moves → hook-checked render → revision rounds → packaging. Use when the user says "новый ролик", "сделай рилс", "следующий ролик", "предложи темы", "круг правок", "правки", or wants another reel like the previous one. Also use when the user asks "покажи стили", "какие есть стили", "сделай в стиле …".
+name: mo-video
+description: Make a vertical reel (1080×1920, 60 fps) through Motion Styles: topic → style → script → voice → Whisper word timings → HyperFrames scenes built only from the system's tokens, plates and moves → hook-checked render → revision rounds → packaging. Use when the user says "новый ролик", "сделай рилс", "следующий ролик", "предложи темы", "круг правок", "правки", or wants another reel like the previous one. Also use when the user asks "покажи стили", "какие есть стили", "сделай в стиле …".
 ---
 
-# Система цеха: новый ролик
+# Motion Styles: новый ролик
 
 PLUGIN = the folder two levels above this skill's base directory. The user's working folder (cwd) holds their reels (`video-projects/`) and their memory (`память/`).
 Talk to the user in Russian, simply, one step at a time. One finished result and one short question per message. Never re-ask choices that are already settled in `память/`.
 
 ## 0. Before anything
-- No `память/` in cwd → this is the first run: use the `ceh-setup` skill first.
+- No `память/` in cwd → this is the first run: use the `mo-setup` skill first.
 - Read, in this order:
   1. `память/ПРАВИЛА.md`: who the author is, the voice, the CTA, style, money and file rules. They override this skill.
   2. `память/РЕШЕНИЯ.md` and `память/УРОКИ.md`: what was approved or rejected, and the technical traps.
@@ -34,7 +34,7 @@ The system has several editing STYLES. Each lives in `PLUGIN/system/styles/<name
    - Convert to `assets/voice.wav` with ffmpeg. If there are two takes, transcribe both and keep the clean one.
 5. **Word timings:** `python PLUGIN/system/tools/transcribe.py assets/voice.wav vraw.json medium ru` (faster-whisper, local, free). Compare the text with ТЕКСТ.txt.
 6. **build.py, block НАСТРОЙКИ:** the settings the style's build.py lists (TITLE, KEYS anchor words, FIX display spellings, SFX; dark-glass: TAG, KEYW; soft-paper: SCENES).
-7. **Scenes** in `template.tpl`: follow the style's `STYLE.md`; for `dark-glass` also use the `ceh-montazh` skill. ONLY system plates and moves. If something is missing, write it in the reel's own `<style>` and tell the user.
+7. **Scenes** in `template.tpl`: follow the style's `STYLE.md`; for `dark-glass` also use the `mo-dark-glass` skill. ONLY system plates and moves. If something is missing, write it in the reel's own `<style>` and tell the user.
 8. **Build and check:**
    - `python build.py`. The PostToolUse hook `check-reel.mjs` runs after every edit of template.tpl / index.html / build.py: fix every ✗.
    - `npx hyperframes lint`

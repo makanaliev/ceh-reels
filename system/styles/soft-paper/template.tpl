@@ -36,7 +36,7 @@ __AUDIO__
 <script>
 const C = __CUES__, S = __S__, END = C.END;
 const tl = gsap.timeline({ paused: true });
-const M = cehMoves(tl, END), P = cehPaper(tl, S);
+const M = moMoves(tl, END), P = moPaper(tl, S);
 P.seams();
 
 /* 1 · хук. Время берём только из C (слова озвучки) и S (начала сцен). */

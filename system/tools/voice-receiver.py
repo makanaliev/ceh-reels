@@ -1,4 +1,4 @@
-"""Система цеха · приёмник озвучки из браузера (ElevenLabs в панели браузера не сохраняет файлы на диск).
+"""Motion Styles · приёмник озвучки из браузера (ElevenLabs в панели браузера не сохраняет файлы на диск).
 Запуск:  python <плагин>/system/tools/voice-receiver.py video-projects/01-tema/voice
 Слушает только 127.0.0.1:8765. В странице ElevenLabs:
   fetch(audio.src).then(r=>r.blob()).then(b=>fetch('http://127.0.0.1:8765/take1.mp3',{method:'POST',body:b}))

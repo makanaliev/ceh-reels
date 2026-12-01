@@ -1,11 +1,11 @@
 {
-  "name": "ceh-reels",
+  "name": "motion-styles",
   "owner": { "name": "makanaliev" },
   "plugins": [
     {
-      "name": "ceh-reels",
+      "name": "motion-styles",
       "source": "./",
-      "description": "Система цеха: Claude Code монтирует вертикальные рилсы под озвучку."
+      "description": "Motion Styles: библиотека стилей моушн-графики для Claude Code. Анимация под озвучку слово в слово."
     }
   ]
 }

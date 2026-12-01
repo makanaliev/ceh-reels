@@ -1,4 +1,4 @@
-"""Система цеха · стиль Dark Glass · сборка ролика: vraw.json (слова озвучки с таймингами) + template.tpl -> index.html.
+"""Motion Styles · стиль Dark Glass · сборка ролика: vraw.json (слова озвучки с таймингами) + template.tpl -> index.html.
 Меняешь только блок НАСТРОЙКИ. Запуск из папки ролика:  python build.py
 """
 import json, re, sys

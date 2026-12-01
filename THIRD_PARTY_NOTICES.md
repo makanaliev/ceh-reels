@@ -2,7 +2,7 @@
 
 | Component | Where | License |
 |---|---|---|
-| Herk Edit Kit (Nate Herk) — workflow ideas, SFX generator scripts | `system/tools/sfx/` and the overall pipeline | MIT; teaching-kit permission in `licenses/PIPELINE-USE-PERMISSION.txt` |
+| Herk Edit Kit (Nate Herk) — SFX generator scripts | `system/tools/sfx/` | MIT; teaching-kit permission in `licenses/PIPELINE-USE-PERMISSION.txt` |
 | HyperFrames (HeyGen) | used as the renderer, not bundled | Apache-2.0, see `licenses/HYPERFRAMES-LICENSE` |
 | GSAP | `system/template/assets/gsap.min.js` | GSAP Standard "no charge" license, https://gsap.com/standard-license |
 | Onest font | `system/template/assets/fonts/Onest.ttf` | SIL Open Font License 1.1 |
