@@ -20,5 +20,6 @@
 | Chrome 3D icons | `system/template/assets/chrome/` | rendered locally with three.js (MIT); free to use |
 | Sound effects | `system/template/assets/sfx/` | synthesized by `system/tools/sfx/*.py`; no third-party recordings |
 | Kenney sound packs (Interface Sounds, UI Audio, Impact Sounds, Sci-fi Sounds, Digital Audio) | `system/template/assets/sfx_soft/` | CC0 1.0 (`licenses/KENNEY-CC0.txt`) |
+| three.js (build + examples used by the chrome icon renderer) | `system/tools/icons/three/` | MIT |
 
 No rights to third-party trademarks are granted.

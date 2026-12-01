@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Motion Styles · генератор хромированных 3D-иконок (как в референсе 18). Рендер: node motion-styles/system/tools/icons/make-icons.cjs -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.min.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from './three/examples/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from './three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const shape = q.get('shape') || 'torus', S = +(q.get('size') || 512), mat = q.get('mat') || 'chrome';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(S, S); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+
+/* студийное окружение: комната + яркие полосы-софтбоксы, чтобы хром «играл» */
+const env = new THREE.Scene();
+env.background = new THREE.Color(0x4a4e57);
+const strip = (x, y, z, w, h, c, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+  m.position.set(x, y, z); m.lookAt(0, 0, 0); m.rotateZ(ry); env.add(m); };
+strip(-5, 3, 5, 1.6, 12, new THREE.Color(9, 9, 9));
+strip(5, 1, 4, .7, 12, new THREE.Color(6, 6.4, 7));
+strip(0, 7, 1, 12, .9, new THREE.Color(7, 7, 7));
+strip(3, -6, -4, 8, .7, new THREE.Color(1.0, 2.2, 5.0));
+strip(-5, -4, 3, 5, .6, new THREE.Color(5.0, 1.8, 3.2));
+strip(-2, 2, -7, 1, 10, new THREE.Color(2.5, 5, 4));
+strip(0, -2, 8, 10, .25, new THREE.Color(4, 4, 4));
+const pm = new THREE.PMREMGenerator(r);
+scene.environment = pm.fromScene(env, 0.02).texture;
+
+const M = {
+  chrome: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07, iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessRange: [250, 800], clearcoat: 1, clearcoatRoughness: .05 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: .15, roughness: .04, transmission: 1, thickness: 1.4, ior: 1.6, iridescence: 1, iridescenceIOR: 1.4, clearcoat: 1, attenuationColor: new THREE.Color(.85, .9, 1), attenuationDistance: 2 }),
+  dark: new THREE.MeshPhysicalMaterial({ color: 0x222428, metalness: 1, roughness: .18, clearcoat: 1, clearcoatRoughness: .1, iridescence: .6 }),
+}[mat];
+
+const tri = () => { const s = new THREE.Shape(); const R = 1.25, r0 = .62;
+  for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * 2 * Math.PI / 3; i ? s.lineTo(Math.cos(a) * R, Math.sin(a) * R) : s.moveTo(Math.cos(a) * R, Math.sin(a) * R); }
+  const h = new THREE.Path(); for (let i = 0; i < 3; i++) { const a = Math.PI / 2 - i * 2 * Math.PI / 3; i ? h.lineTo(Math.cos(a) * r0, Math.sin(a) * r0) : h.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); }
+  s.holes.push(h); const g = new THREE.ExtrudeGeometry(s, { depth: .5, bevelEnabled: true, bevelThickness: .12, bevelSize: .1, bevelSegments: 8 }); g.center(); return g; };
+const G = {
+  torus: () => new THREE.TorusGeometry(1, .42, 96, 192),
+  knot: () => new THREE.TorusKnotGeometry(.85, .3, 300, 48, 2, 3),
+  sphere: () => new THREE.SphereGeometry(1.25, 128, 96),
+  blob: () => { const g = new THREE.IcosahedronGeometry(1.2, 40); const p = g.attributes.position, v = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = 1 + .09 * Math.sin(v.y * 9 + Math.atan2(v.z, v.x) * 3); v.multiplyScalar(k); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; },
+  triangle: tri,
+  cube: () => new RoundedBoxGeometry(1.6, 1.6, 1.6, 10, .28),
+  capsule: () => new THREE.CapsuleGeometry(.55, 1.2, 24, 64),
+  ico: () => new THREE.IcosahedronGeometry(1.25, 0),
+  ring: () => new THREE.TorusGeometry(1.05, .16, 64, 192),
+  cone: () => new THREE.ConeGeometry(1, 1.9, 128),
+}[shape]();
+const mesh = new THREE.Mesh(G, M); scene.add(mesh);
+const rot = (q.get('rot') || '0.5,0.6,0.1').split(',').map(Number); mesh.rotation.set(...rot);
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, 6.6); cam.lookAt(0, 0, 0);
+r.render(scene, cam);
+window.__done = true;
+</script></body></html>
