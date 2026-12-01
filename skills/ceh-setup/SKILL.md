@@ -30,4 +30,7 @@ Ask at most 4 short questions, one message:
 3. Озвучка: ElevenLabs (какой голос) или свой голос на телефон?
 4. Чего в роликах точно не должно быть?
 
-Write the answers into the `…` lines of `память/ПРАВИЛА.md`. Then offer: «Делаем первый ролик?» and hand over to `ceh-reel`.
+Write the answers into the `…` lines of `память/ПРАВИЛА.md`.
+
+## 4. Стили
+Show the style covers (`node PLUGIN/system/tools/new-reel.mjs --styles` lists them with their cover paths) and say in one line each what it is for. The user may pick a default now or later. Then offer: «Делаем первый ролик?» and hand over to `ceh-reel`.

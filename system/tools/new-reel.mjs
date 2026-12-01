@@ -2,9 +2,10 @@
 // Система цеха · новый ролик из шаблона.
 // Запускать из своей рабочей папки (там появятся video-projects/ и память/):
 //   node <плагин>/system/tools/new-reel.mjs --init                 первый раз: создать память/ с правилами
-//   node <плагин>/system/tools/new-reel.mjs 01-tema                светлая тема
-//   node <плагин>/system/tools/new-reel.mjs 01-tema --dark         тёмная тема («живая система»)
+//   node <плагин>/system/tools/new-reel.mjs --styles                список стилей
+//   node <плагин>/system/tools/new-reel.mjs 01-tema --style soft-paper   новый ролик в выбранном стиле
 //   node <плагин>/system/tools/new-reel.mjs 01-tema --update       обновить только визуал в готовом ролике
+// Стили лежат в system/styles/<имя>/ (STYLE.md, template.tpl, build.py, cover.png). --dark = --style dark-glass.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +27,20 @@ function initMemory() {
 
 if (args.includes('--init')) { initMemory(); process.exit(0); }
 
-const slug = args.find(a => !a.startsWith('--'));
+const STY = join(SYS, 'styles');
+const styles = readdirSync(STY).filter(d => existsSync(join(STY, d, 'template.tpl')));
+if (args.includes('--styles')) {
+  for (const d of styles) {
+    const md = readFileSync(join(STY, d, 'STYLE.md'), 'utf8');
+    const line = (md.match(/^>\s*(.+)$/m) || [, ''])[1];
+    console.log(`${d}\t${line}\t${join(STY, d, 'cover.png')}`);
+  }
+  process.exit(0);
+}
+const si = args.indexOf('--style');
+const style = args.includes('--dark') ? 'dark-glass' : si >= 0 ? args[si + 1] : null;
+
+const slug = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--style');
 if (!slug || !/^\d{2}-[a-z0-9-]+$/.test(slug)) {
   console.error('Нужно имя вида 01-tema (номер-латиница).'); process.exit(1);
 }
@@ -34,25 +48,25 @@ const dst = join(ROOT, 'video-projects', slug);
 const sysAssets = join(dst, 'assets', 'system');
 const copyVisual = () => {
   mkdirSync(sysAssets, { recursive: true });
-  for (const f of ['tokens.css', 'components.css', 'moves.js']) cpSync(join(SYS, 'visual', f), join(sysAssets, f));
+  for (const f of ['tokens.css', 'components.css', 'moves.js', 'paper.css', 'paper.js']) cpSync(join(SYS, 'visual', f), join(sysAssets, f));
 };
 
 if (args.includes('--update')) {
   if (!existsSync(dst)) { console.error('Нет такого ролика:', dst); process.exit(1); }
   copyVisual(); console.log('Обновлён визуал системы в', sysAssets); process.exit(0);
 }
+if (!style || !styles.includes(style)) {
+  console.error(`Укажи стиль: --style ${styles.join(' | ')}  (список с описанием: --styles)`); process.exit(1);
+}
 if (existsSync(dst)) { console.error('Папка уже есть, не трогаю:', dst); process.exit(1); }
 if (!existsSync(join(ROOT, 'память'))) initMemory();
 
 cpSync(join(SYS, 'template'), dst, { recursive: true });
+for (const f of ['template.tpl', 'build.py']) cpSync(join(STY, style, f), join(dst, f));
 copyVisual();
 mkdirSync(join(dst, 'voice'), { recursive: true });
 mkdirSync(join(dst, 'renders'), { recursive: true });
-if (args.includes('--dark')) {
-  const b = join(dst, 'build.py');
-  writeFileSync(b, readFileSync(b, 'utf8').replace('THEME = "theme-light"', 'THEME = "theme-dark"'));
-}
 writeFileSync(join(dst, 'ТЕКСТ.txt'), '');
-writeFileSync(join(dst, 'VERIFY.md'), `# ${slug}: проверка\n- Стиль:\n- Озвучка:\n- Lint:\n- Рендер:\n- Кадры:\n- Не проверено:\n`);
+writeFileSync(join(dst, 'VERIFY.md'), `# ${slug}: проверка\n- Стиль: ${style}\n- Озвучка:\n- Lint:\n- Рендер:\n- Кадры:\n- Не проверено:\n`);
 console.log('Готово:', dst);
 console.log('Дальше: ТЕКСТ.txt → озвучка в voice/ → vraw.json → настройки в build.py → python build.py');

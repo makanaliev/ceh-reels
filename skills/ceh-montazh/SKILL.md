@@ -1,9 +1,11 @@
 ---
 name: ceh-montazh
-description: Монтаж «Системы цеха» — how to turn a voiced script into a vertical reel in the "живая система" style: centred word-by-word captions, objects that grow out of each other (no cuts), glass cards with chrome 3D icons, letter-wipe lists, real logos, a camera that regroups the scene. Use when the user says "смонтируй", "монтаж", "собери ролик под голос", "сделай сцены", or after `ceh-reel` has a voice + vraw.json and needs the scenes designed.
+description: Монтаж «Системы цеха» в стиле Dark Glass — how to turn a voiced script into a vertical reel in the "живая система" style: centred word-by-word captions, objects that grow out of each other (no cuts), glass cards with chrome 3D icons, letter-wipe lists, real logos, a camera that regroups the scene. Use when the user says "смонтируй", "монтаж", "собери ролик под голос", "сделай сцены", or after `ceh-reel` has a voice + vraw.json and needs the scenes designed.
 ---
 
-# Монтаж цеха: «живая система»
+# Монтаж цеха: стиль Dark Glass («живая система»)
+
+This skill is for the `dark-glass` style. Other styles have their own rules in `PLUGIN/system/styles/<name>/STYLE.md` (for `soft-paper`: scenes as pages, a header with a pill, one white card, captions at the bottom).
 
 Talk to the user in Russian, simply. This skill designs and builds the SCENES. The pipeline around it (topic, voice, packaging) is the `ceh-reel` skill.
 PLUGIN = the folder two levels above this skill's base directory. Read `PLUGIN/system/visual/ВИЗУАЛ.md` for the plates and moves, and `память/ПРАВИЛА.md` + `память/УРОКИ.md` in the user's working folder for the rules.

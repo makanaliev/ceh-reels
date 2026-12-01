@@ -47,6 +47,27 @@
   color:var(--ink);
 }
 
+/* ===== бумажная тема (стиль Soft Paper): тёплая бумага, тёмная таблетка, белые карточки ===== */
+.theme-paper{
+  --bg:#F2F0EB;
+  --bg-glow:none;          /* без градиента: на бумаге он даёт полосы-круги после сжатия */
+  --bg-grid:none;
+  --ink:#161618;
+  --ink-2:#8E8A83;
+  --ink-3:#CFCAC0;
+  --acc:#B4532A;           /* надзаголовок, тёплый акцент */
+  --surface:#FBFAF7;
+  --surface-2:#F4F2ED;
+  --line:#E7E3DA;
+  --shadow:0 44px 90px rgba(70,50,30,.16),0 4px 14px rgba(0,0,0,.05);
+  --shadow-pill:0 18px 36px rgba(0,0,0,.22);
+  --pill-bg:linear-gradient(180deg,#34343A,#1A1A1D); --pill-ink:#FFFFFF;
+  --metal:linear-gradient(180deg,#2A2A2E 0%,#6E6A64 50%,#1A1A1D 100%);
+  --glass-bg:rgba(255,255,255,.6); --glass-line:rgba(255,255,255,.9);
+  --r-card:46px;
+  color:var(--ink);
+}
+
 /* ===== тёмная тема: почти чёрный, сетка, стекло, хром ===== */
 .theme-dark{
   --bg:#111214;

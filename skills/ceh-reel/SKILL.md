@@ -1,6 +1,6 @@
 ---
 name: ceh-reel
-description: Make a vertical reel (1080×1920, 60 fps) through «Система цеха»: topic → script → voice → Whisper word timings → HyperFrames scenes built only from the system's tokens, plates and moves → hook-checked render → revision rounds → packaging. Use when the user says "новый ролик", "сделай рилс", "следующий ролик", "предложи темы", "круг правок", "правки", or wants another reel like the previous one.
+description: Make a vertical reel (1080×1920, 60 fps) through «Система цеха»: topic → style → script → voice → Whisper word timings → HyperFrames scenes built only from the system's tokens, plates and moves → hook-checked render → revision rounds → packaging. Use when the user says "новый ролик", "сделай рилс", "следующий ролик", "предложи темы", "круг правок", "правки", or wants another reel like the previous one. Also use when the user asks "покажи стили", "какие есть стили", "сделай в стиле …".
 ---
 
 # Система цеха: новый ролик
@@ -15,17 +15,26 @@ Talk to the user in Russian, simply, one step at a time. One finished result and
   2. `память/РЕШЕНИЯ.md` and `память/УРОКИ.md`: what was approved or rejected, and the technical traps.
   3. `PLUGIN/system/visual/ВИЗУАЛ.md`: themes, colours, the 1080×1920 grid, the plates (`components.css`) and the moves (`moves.js`).
 
+## Стили
+The system has several editing STYLES. Each lives in `PLUGIN/system/styles/<name>/`: `STYLE.md` (what defines it, layout, motion, how to build), `cover.png` (one frame), `preview.gif`, `template.tpl` + `build.py`.
+- List them: `node PLUGIN/system/tools/new-reel.mjs --styles` (name, one line, cover path).
+- «покажи стили» → show each cover image (send the files or read them so the user sees them) with its name and the one line, and ask which one. Mention the gallery `PLUGIN/system/styles/СТИЛИ.md`.
+- «сделай в стиле X» / «в тёмном», «в бумажном» → map the words to a style name; if unsure, show the covers and ask.
+- The chosen style is fixed for the whole reel. A style the user picks often → note it in `память/РЕШЕНИЯ.md` as the default; then do not ask again, just say which one is used.
+- Colours inside a style may change on request («сделай светлее», «акцент оранжевый»): override the variables in the reel's own `<style>`, never the plugin files.
+
 ## 1. Новый ролик
 1. **Topic.** Offer 3 one-line options (from `память/СТАТУС.md` queue or the author's niche). The user answers «беру N».
+   **Style.** If `память/РЕШЕНИЯ.md` has no default style and the user named none, show the covers and ask (see «Стили»).
 2. **Script** → `ТЕКСТ.txt`. The first sentence is a hook with a proof number, not a soft intro. Last sentence is the CTA from ПРАВИЛА.
-3. **Project:** `node PLUGIN/system/tools/new-reel.mjs NN-slug` (add `--dark` for the «живая система» style). Run it from cwd.
+3. **Project:** `node PLUGIN/system/tools/new-reel.mjs NN-slug --style <name>`. Run it from cwd. Then read `PLUGIN/system/styles/<name>/STYLE.md`.
 4. **Voice** as ПРАВИЛА says:
    - ElevenLabs: the user generates it (or you do it in their logged-in browser); downloads from the in-app browser go through `python PLUGIN/system/tools/voice-receiver.py video-projects/NN-slug/voice`.
    - Own voice: the user records on a phone and drops the file into `voice/`.
    - Convert to `assets/voice.wav` with ffmpeg. If there are two takes, transcribe both and keep the clean one.
 5. **Word timings:** `python PLUGIN/system/tools/transcribe.py assets/voice.wav vraw.json medium ru` (faster-whisper, local, free). Compare the text with ТЕКСТ.txt.
-6. **build.py, block НАСТРОЙКИ:** TITLE, TAG, KEYS (anchor words), KEYW (words in the box), FIX (display spellings), SFX.
-7. **Scenes** in `template.tpl`: use the `ceh-montazh` skill. ONLY system plates and moves. If something is missing, write it in the reel's own `<style>` and tell the user.
+6. **build.py, block НАСТРОЙКИ:** the settings the style's build.py lists (TITLE, KEYS anchor words, FIX display spellings, SFX; dark-glass: TAG, KEYW; soft-paper: SCENES).
+7. **Scenes** in `template.tpl`: follow the style's `STYLE.md`; for `dark-glass` also use the `ceh-montazh` skill. ONLY system plates and moves. If something is missing, write it in the reel's own `<style>` and tell the user.
 8. **Build and check:**
    - `python build.py`. The PostToolUse hook `check-reel.mjs` runs after every edit of template.tpl / index.html / build.py: fix every ✗.
    - `npx hyperframes lint`

@@ -4,11 +4,23 @@
 [![Claude Code](https://img.shields.io/badge/для-Claude_Code-d97757.svg)](https://claude.com/claude-code)
 [![Telegram](https://img.shields.io/badge/Telegram-janclaude__ai-26a5e4.svg)](https://t.me/janclaude_ai)
 
-*English: a free Claude Code plugin that turns your script and voiceover into a finished vertical reel (1080×1920, 60 fps) with word-synced captions, glass cards and chrome icons.*
+*English: a free Claude Code plugin that edits vertical reels (1080×1920, 60 fps) from your script and voiceover, in the editing style you pick. [Jump to English](#english)*
 
-![Демо: слова в такт речи, стеклянные карточки, плавная камера](docs/demo.gif)
+<p align="center"><img src="docs/styles.gif" width="100%" alt="Один и тот же текст в двух стилях: слева Dark Glass (тёмный, стекло, слова по центру), справа Soft Paper (бумага, заголовок с таблеткой, субтитры внизу)"></p>
+<p align="center"><sub>один и тот же текст и голос · слева <b>Dark Glass</b> · справа <b>Soft Paper</b></sub></p>
 
-Вы пишете текст и записываете голос, Claude собирает ролик: слова появляются в такт речи, карточки и иконки вырастают друг из друга, камера едет без склеек. Правите словами, система запоминает ваш вкус и дальше делает так же.
+Вы пишете текст и записываете голос, выбираете стиль, Claude собирает ролик: слова в такт речи, карточки, звуки, переходы. Правите словами, система запоминает ваш вкус и дальше делает так же.
+
+## Стили
+
+Скажите Claude **«покажи стили»** — он покажет обложки и спросит, какой взять. Или сразу: **«сделай ролик в стиле Soft Paper про …»**.
+
+| | Стиль | Что получится | Для чего |
+|---|---|---|---|
+| <img src="system/styles/dark-glass/cover.png" width="140"> | **Dark Glass** | тёмный экран, слова по центру из размытия, стеклянные карточки, хром-иконки, камера без склеек | «как это устроено», ролики про ИИ и технологии |
+| <img src="system/styles/soft-paper/cover.png" width="140"> | **Soft Paper** | тёплая бумага, огромный заголовок с тёмной таблеткой, белая карточка, субтитры внизу, сцены как страницы | советы, цифры, «было → стало», сравнения |
+
+Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили добавляются в `system/styles/` — следите за обновлениями.
 
 ## Быстрый старт
 
@@ -31,7 +43,8 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Визуал** | цвета, шрифты, плашки (стекло, карточки, списки, чат) и приёмы движения. Две темы: светлая и тёмная «живая система» |
+| **Стили** | готовые стили монтажа на выбор (сейчас Dark Glass и Soft Paper): у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Визуал** | общие цвета, шрифты, плашки и приёмы движения, на которых построены стили |
 | **Скиллы** | `ceh-setup` (первая настройка), `ceh-reel` (ролик от темы до рендера), `ceh-montazh` (сцены) |
 | **Хук** | автопроверка после каждой правки: ловит внешние ссылки, случайность в анимации, неподключённый таймлайн, вылезание под интерфейс Instagram |
 | **Память** | папка `память/` у вас: правила, что одобрено и отвергнуто, технические уроки, статус роликов. Система запоминает ваш вкус |
@@ -76,16 +89,35 @@
 skills/        ceh-setup · ceh-reel · ceh-montazh
 hooks/         автопроверка после каждой правки
 system/
-  visual/      tokens.css · components.css · moves.js · ВИЗУАЛ.md (какая плашка когда)
-  template/    заготовка ролика: template.tpl, build.py, шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
+  styles/      стили монтажа: dark-glass/ · soft-paper/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md (какая плашка когда)
+  template/    общие файлы ролика: шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
   memory-template/   пустые файлы памяти, копируются к вам при первом запуске
 ```
 
 ## Хотите поменять систему под себя
 
-Сделайте форк репозитория, правьте `system/visual/` и ставьте плагин из своего форка.
+Сделайте форк репозитория, правьте `system/visual/` или добавьте свой стиль в `system/styles/` (как — в [СТИЛИ.md](system/styles/СТИЛИ.md)) и ставьте плагин из своего форка.
 
 ## Лицензии
 
 Код системы — MIT. Основа сделана на базе Herk Edit Kit (Nate Herk, MIT), HyperFrames (Apache-2.0), GSAP (стандартная бесплатная лицензия). Шрифты Onest и JetBrains Mono — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Звуки синтезированы скриптами из `system/tools/sfx`. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+
+## English
+
+**ceh-reels** is a free [Claude Code](https://claude.com/claude-code) plugin that edits vertical reels for you. You write a script and record (or generate) a voiceover; Claude transcribes it locally with Whisper, builds every scene on the spoken words with [HyperFrames](https://github.com/heygen-com/hyperframes), checks it with a hook after every edit and renders 1080×1920 at 60 fps.
+
+**Pick a style.** Ask *"show me the styles"*, or say *"make a reel in Soft Paper about …"*:
+- **Dark Glass**: dark grid, centred word-by-word captions, glass cards, chrome icons, one continuous camera.
+- **Soft Paper**: warm paper, a huge headline with a dark pill, one white card per scene, captions at the bottom, page-turn transitions.
+
+**It remembers your taste.** Approvals, rejections and lessons go into a `память/` (memory) folder in your project, so the next reel starts where the last one ended.
+
+**Install** (inside Claude Code):
+```
+/plugin marketplace add makanaliev/ceh-reels
+/plugin install ceh-reels@ceh-reels
+```
+Then open an empty folder and say *"настрой систему цеха"* (set up the workshop). The skills talk Russian by default; ask Claude to answer in English and it will.

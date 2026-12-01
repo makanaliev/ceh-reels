@@ -1,6 +1,6 @@
 {
   "name": "ceh-reels",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Система цеха: Claude Code монтирует вертикальные рилсы под озвучку. Визуал (плашки, приёмы движения), скиллы, автопроверка после каждой правки и память правил.",
   "author": { "name": "makanaliev" },
   "repository": "https://github.com/makanaliev/ceh-reels",
