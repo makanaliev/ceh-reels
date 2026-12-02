@@ -22,6 +22,7 @@
 | <img src="system/styles/red-grid/cover.png" width="140"> | **Red Grid** | красный фон в сетку, огромная тёмная цифра, слова КАПСОМ по центру, тёмные плитки и плашки, вспышки в белую сцену | списки «1-2-3», «7 → 1», громкие тезисы |
 | <img src="system/styles/weave/cover.png" width="140"> | **Weave** | тёмный холст, белые нити и синий огонёк, карточки появляются на нитях ровно на своих словах, сцены сменяет пучок нитей | «много разного → одно целое», инструменты и процессы |
 | <img src="system/styles/live-code/cover.png" width="140"> | **Live Code** | весь текст печатается кодом в тёмном редакторе, камера плывёт за курсором с размытием, пункты встают карточками на оранжевом закате и подключаются к шару «claude» 1/5 → 5/5 | «5 скиллов / фишек / шагов», ролики про ИИ и код |
+| <img src="system/styles/ember-glass/cover.png" width="140"> | **Ember Glass** | тёплый почти чёрный экран, нити и клетки сзади, звёздочка Claude тянет нити к карточкам, ключевое слово горит угольком, луч по стеклу, 3D-карусель и стена клеток в финале | «что внутри + главное», анонсы системы или продукта |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -57,7 +58,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave и Live Code: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid, Weave, Live Code и Ember Glass: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -86,7 +87,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ · live-code/ · ember-glass/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -99,7 +100,7 @@ system/
 
 ## Лицензии
 
-Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest, Montserrat, Unbounded, Oswald, JetBrains Mono, Great Vibes, Marck Script, Bad Script, Caveat, Lobster — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Звуки — Kenney (CC0) и свои синтезированные; в стиле Live Code музыка и вжухи Mixkit (бесплатная лицензия). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Код — MIT. Рендер — HyperFrames (Apache-2.0), анимация — GSAP (бесплатная стандартная лицензия). Скрипты генерации звуков взяты из Herk Edit Kit (Nate Herk, MIT). Шрифты Onest, Montserrat, Unbounded, Oswald, JetBrains Mono, Great Vibes, Marck Script, Bad Script, Caveat, Lobster — SIL OFL. 3D-эмодзи — Microsoft Fluent Emoji (MIT). Звуки — Kenney (CC0) и свои синтезированные; в стилях Live Code и Ember Glass музыка и вжухи Mixkit; иконки Lucide (ISC) (бесплатная лицензия). Логотипы — Simple Icons (CC0), товарные знаки принадлежат владельцам. Подробно: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 
 ## English
@@ -112,6 +113,7 @@ system/
 - **Red Grid**: a red grid background, a huge dark number, CAPS words in the centre, dark tiles and plates, flashes into a white scene.
 - **Weave**: a dark canvas with thin white threads and a blue spark; icon cards appear on the threads exactly on their words, a bundle of threads wipes between scenes.
 - **Live Code**: the whole script is typed as code in a dark editor; the camera follows the cursor with depth of field and motion blur; each point rises as a card on an orange sunset and plugs into a glowing "claude" orb (1/5 → 5/5).
+- **Ember Glass**: warm near-black with drifting threads and cells; the Claude spark pulls threads to cards on their words, key words glow like embers, a light beam runs along the glass; points gather into a glass plate that becomes a 3D carousel, ending on a wall of cells and a pill.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 

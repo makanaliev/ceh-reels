@@ -41,7 +41,8 @@ function checkHtml(file, proj) {
   // 6. корневая композиция
   if (!/data-composition-id\s*=\s*["']main["']/.test(s)) warns.push(`${name}: нет корневого div с data-composition-id="main"`);
   // 7. стиль: отвергнутые приёмы
-  each(/preserve-3d/g, (m, l) => warns.push(`${name}:${l} preserve-3d — «фальшивые CSS-3D стопки» пользователь отверг; нужен настоящий 3D или плоская подача`));
+  // data-real-3d — одобренный настоящий 3D-круг (карусель Ember Glass), его не трогаем
+  if (!/data-real-3d/.test(s)) each(/preserve-3d/g, (m, l) => warns.push(`${name}:${l} preserve-3d — «фальшивые CSS-3D стопки» пользователь отверг; нужен настоящий 3D или плоская подача`));
   each(/font-family\s*:\s*['"]?(Arial|Helvetica|Times|Roboto|Inter)\b/gi, (m, l) => warns.push(`${name}:${l} шрифт ${m[1]} — в Motion Styles Onest / JBMono`));
   // 8. сетка: низ кадра закрывает интерфейс Instagram
   each(/top\s*:\s*(\d{3,4})px/g, (m, l) => { const y = +m[1]; if (y > 1700 && y <= 1920) warns.push(`${name}:${l} top:${y}px — ниже 1700 закрывает интерфейс Instagram`); });
