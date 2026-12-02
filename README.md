@@ -20,6 +20,7 @@
 | <img src="system/styles/dark-glass/cover.png" width="140"> | **Dark Glass** | тёмный экран, слова по центру из размытия, стеклянные карточки, хром-иконки, камера без склеек | «как это устроено», ролики про ИИ и технологии |
 | <img src="system/styles/soft-paper/cover.png" width="140"> | **Soft Paper** | тёплая бумага, огромный заголовок с тёмной таблеткой, белая карточка, субтитры внизу, сцены как страницы | советы, цифры, «было → стало», сравнения |
 | <img src="system/styles/red-grid/cover.png" width="140"> | **Red Grid** | красный фон в сетку, огромная тёмная цифра, слова КАПСОМ по центру, тёмные плитки и плашки, вспышки в белую сцену | списки «1-2-3», «7 → 1», громкие тезисы |
+| <img src="system/styles/weave/cover.png" width="140"> | **Weave** | тёмный холст, белые нити и синий огонёк, карточки появляются на нитях ровно на своих словах, сцены сменяет пучок нитей | «много разного → одно целое», инструменты и процессы |
 
 Стиль — это не только цвет: где стоит текст, как идут подписи, как сменяются сцены, какие карточки. Цвет внутри стиля меняется просьбой: «сделай светлее», «акцент оранжевый». Новые стили выходят регулярно, следите за обновлениями.
 
@@ -55,7 +56,7 @@
 
 | Часть | Что внутри |
 |---|---|
-| **Стили** | Dark Glass, Soft Paper и Red Grid: у каждого свои подписи, сетка кадра, карточки и переходы |
+| **Стили** | Dark Glass, Soft Paper, Red Grid и Weave: у каждого свои подписи, сетка кадра, карточки и переходы |
 | **Библиотека графики** | около 30 плашек (стекло, карточки, таблетки, шаги, плитки), 22 приёма движения (вылет, проявление, печать, караоке, хлёст, камера, счётчик), цвета, шрифты, сетка кадра с безопасными зонами Instagram |
 | **Материалы** | шрифты, 3D-эмодзи, хром-иконки, логотипы, звуки (синтезированы, без чужих записей) |
 | **Скиллы** | `mo-setup` (настройка и установка), `mo-video` (ролик от темы до рендера), `mo-dark-glass` (сцены в стиле Dark Glass) |
@@ -84,7 +85,7 @@
 skills/        mo-setup · mo-video · mo-dark-glass
 hooks/         автопроверка после каждой правки
 system/
-  styles/      dark-glass/ · soft-paper/ · red-grid/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
+  styles/      dark-glass/ · soft-paper/ · red-grid/ · weave/ (STYLE.md, шаблон, обложка, превью) · СТИЛИ.md
   visual/      tokens.css · components.css · moves.js · paper.css/js · ВИЗУАЛ.md
   template/    шрифты, звуки, 3D-эмодзи, хром-иконки, логотипы
   tools/       new-reel.mjs · check-reel.mjs · transcribe.py · voice-receiver.py · генераторы звуков
@@ -108,6 +109,7 @@ system/
 - **Dark Glass**: dark grid, centred word-by-word captions, glass cards, chrome icons, one continuous camera.
 - **Soft Paper**: warm paper, a huge headline with a dark pill, one white card per scene, captions at the bottom, page-turn transitions.
 - **Red Grid**: a red grid background, a huge dark number, CAPS words in the centre, dark tiles and plates, flashes into a white scene.
+- **Weave**: a dark canvas with thin white threads and a blue spark; icon cards appear on the threads exactly on their words, a bundle of threads wipes between scenes.
 
 **It installs itself.** Say *"set up the system"* and Claude installs Node.js, Python, ffmpeg, HyperFrames and Whisper for you, after one OK.
 
